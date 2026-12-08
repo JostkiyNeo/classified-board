@@ -318,3 +318,68 @@ section[id] { scroll-margin-top: var(--header-h); }
   .reg-promo { position: static; padding: 28px; }
   .reg-card { padding: 24px 20px; }
 }
+
+/* ---------- Відгуки ---------- */
+.reviews-score { display: flex; align-items: center; gap: 10px; }
+.reviews-score-num { font-size: 2rem; font-weight: 700; line-height: 1; }
+.stars { color: #e0a626; font-size: .95rem; letter-spacing: 2px; white-space: nowrap; }
+.review-card {
+  display: flex; flex-direction: column; gap: 16px; margin: 0;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px;
+  transition: transform .2s, box-shadow .2s;
+}
+.review-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(24, 57, 46, .12); }
+.review-card blockquote { margin: 0; flex-grow: 1; line-height: 1.6; }
+.review-card figcaption { display: flex; align-items: center; gap: 12px; }
+.review-card .avatar {
+  width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--green-soft); color: var(--green); font-weight: 700; font-size: .85rem;
+}
+
+/* ---------- Цифри на головній ---------- */
+.stat { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; display: flex; flex-direction: column; gap: 2px; height: 100%; }
+.stat strong { font-size: 1.6rem; font-weight: 700; color: var(--green); line-height: 1.2; }
+.stat span { font-size: .85rem; color: var(--muted); }
+
+/* ---------- Обрані ---------- */
+.notice-card { position: relative; }
+.fav-btn {
+  position: absolute; top: 22px; right: 22px; z-index: 3;
+  width: 38px; height: 38px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(255, 255, 255, .92); color: var(--green-dark); font-size: 1.05rem;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(24, 57, 46, .18); transition: transform .2s, color .2s;
+}
+.fav-btn:hover { transform: scale(1.1); }
+.fav-btn.is-on { color: #d64545; }
+.fav-btn:focus-visible { outline: 3px solid rgba(36, 107, 77, .4); outline-offset: 2px; }
+
+/* ---------- Відгуки про продавця ---------- */
+.seller-reviews { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+
+/* ---------- Кнопка «Вгору» ---------- */
+.to-top {
+  position: fixed; right: 20px; bottom: 20px; z-index: 1020;
+  width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--green); color: #fff; font-size: 1.1rem;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 18px rgba(24, 57, 46, .3);
+  opacity: 0; visibility: hidden; transform: translateY(10px);
+  transition: opacity .25s, transform .25s, visibility .25s, background .2s;
+}
+.to-top.show { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { background: var(--green-dark); }
+
+/* ---------- Банер cookie ---------- */
+.cookie-bar {
+  position: fixed; left: 20px; right: 90px; bottom: 20px; z-index: 1040; max-width: 720px;
+  background: var(--green-dark); color: var(--cream); border-radius: 14px; padding: 16px 20px;
+  display: flex; align-items: center; gap: 16px; font-size: .85rem;
+  box-shadow: 0 10px 30px rgba(24, 57, 46, .35);
+}
+.cookie-bar .btn { flex-shrink: 0; background: var(--lime); color: var(--green-dark); border: 0; font-weight: 600; }
+.cookie-bar .btn:hover { background: #fff; }
+@media (max-width: 575.98px) {
+  .cookie-bar { flex-direction: column; align-items: stretch; left: 12px; right: 12px; bottom: 12px; }
+}
